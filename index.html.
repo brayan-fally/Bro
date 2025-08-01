@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Global Trading - Paiement en ligne</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f9;
+    margin: 0; padding: 20px;
+  }
+  .container {
+    max-width: 600px;
+    background: white;
+    margin: auto;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    color: #003366;
+    font-weight: 700;
+    margin-bottom: 25px;
+  }
+  label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #004080;
+  }
+  select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1.5px solid #ccc;
+  }
+  .payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+  .payment-method {
+    flex: 1 1 45%;
+    background: #0077cc;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s;
+  }
+  .payment-method:hover {
+    background-color: #005fa3;
+  }
+  #thankyou {
+    font-weight: 700;
+    color: green;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  #instructions {
+    background: #e6f0ff;
+    padding: 15px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #003366;
+    line-height: 1.4;
+    display: none;
+  }
+  #agent-contact {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #002244;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Global Trading - Paiement en ligne</h1>
+
+  <label for="language-select">Choisissez la langue / Choose Language:</label>
+  <select id="language-select">
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+  </select>
+
+  <div>
+    <label id="pay-label">Sélectionnez un moyen de paiement / Select a payment method:</label>
+    <div class="payment-methods" id="payment-methods">
+      <div class="payment-method" data-method="Orange Money">Orange Money</div>
+      <div class="payment-method" data-method="Mobile Money">Mobile Money</div>
+      <div class="payment-method" data-method="Moov">Moov</div>
+      <div class="payment-method" data-method="Wave">Wave</div>
+      <div class="payment-method" data-method="Mynita">Mynita</div>
+      <div class="payment-method" data-method="Natcash">Natcash</div>
+      <div class="payment-method" data-method="Airtel Money">Airtel Money</div>
+      <div class="payment-method" data-method="PayPal">PayPal</div>
+      <div class="payment-method" data-method="Virement bancaire">Virement bancaire</div>
+      <div class="payment-method" data-method="Western Union">Western Union</div>
+      <div class="payment-method" data-method="RIA France">RIA France</div>
+      <div class="payment-method" data-method="RFI BANQUE">RFI BANQUE</div>
+      <div class="payment-method" data-method="Zelle">Zelle</div>
+      <div class="payment-method" data-method="App Cash">App Cash</div>
+      <div class="payment-method" data-method="Google Pay">Google Pay</div>
+    </div>
+  </div>
+
+  <p id="thankyou"></p>
+
+  <div id="instructions">
+    <p id="deposit-msg"></p>
+    <p id="agent-contact">Envoyez votre capture d'écran à M. Christ sur WhatsApp : <a href="https://wa.me/237621361934" target="_blank">+237 621 361 934</a></p>
+  </div>
+</div>
+
+<script>
+  const langSelect = document.getElementById('language-select');
+  const payLabel = document.getElementById('pay-label');
+  const methods = document.querySelectorAll('.payment-method');
+  const thankyou = document.getElementById('thankyou');
+  const instructions = document.getElementById('instructions');
+  const depositMsg = document.getElementById('deposit-msg');
+
+  // Numéro de contact pour paiement (exemple, modifie si besoin)
+  const paymentNumber = "+237 686 829 074";
+
+  // Textes en fonction de la langue
+  const texts = {
+    fr: {
+      choosePay: "Sélectionnez un moyen de paiement / Select a payment method:",
+      thankYou: method => `Merci ! Vous avez choisi ${method}.`,
+      deposit: `Veuillez effectuer le dépôt puis envoyer une capture d’écran à l’agent.`,
+      agentContact: `Envoyez votre capture d'écran à M. Christ sur WhatsApp :`,
+      paymentContact: `Pour le paiement, contactez le service client WhatsApp au ${paymentNumber}`,
+    },
+    en: {
+      choosePay: "Select a payment method / Sélectionnez un moyen de paiement:",
+      thankYou: method => `Thank you! You selected ${method}.`,
+      deposit: `Please make the deposit then send a screenshot to the agent.`,
+      agentContact: `Send your screenshot to Mr. Christ on WhatsApp:`,
+      paymentContact: `For payment, contact customer service on WhatsApp at ${+237621361934}`,
+    }
+  };
+
+  function updateLanguage() {
+    const lang = langSelect.value;
+    payLabel.textContent = texts[lang].choosePay;
+    thankyou.textContent = '';
+    instructions.style.display = 'none';
+  }
+
+  langSelect.addEventListener('change', updateLanguage);
+  updateLanguage();
+
+  methods.forEach(methodEl => {
+    methodEl.addEventListener('click', () => {
+      const method = methodEl.dataset.method;
+      const lang = langSelect.value;
+
+      // Affiche le message de remerciement
+      thankyou.textContent = texts[lang].thankYou(method);
+
+      // Simule l'envoi du message vers toi (à remplacer par backend réel)
+      console.log(`Nouveau paiement choisi: ${method}`);
+
+      // Affiche les instructions
+      depositMsg.textContent = texts[lang].deposit + " " + texts[lang].paymentContact;
+      instructions.style.display = 'block';
+    });
+  });
+</script>
+</body>
+</html>
